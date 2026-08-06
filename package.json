@@ -1,0 +1,49 @@
+{
+  "name": "@dailui/omega-api",
+  "version": "0.1.0",
+  "description": "Thin, typed JavaScript/TypeScript client for the Omega-API geometric judge.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build",
+    "test": "node test/offline.test.mjs"
+  },
+  "keywords": [
+    "omega-api",
+    "agent",
+    "guardrail",
+    "conversation",
+    "judge"
+  ],
+  "author": "Davide Lugli",
+  "license": "Apache-2.0",
+  "homepage": "https://omega.dailui.com/integrations.php",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DaiLui/omega-api-examples.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.4"
+  }
+}
