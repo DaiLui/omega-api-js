@@ -82,6 +82,29 @@ const d1 = await session.judge({ input: "hi", output: "hello" });
 const d2 = await session.judge({ input: "my order never arrived", output: "let me check that for you" });
 ```
 
+## Reading agents together (Hive)
+
+A Hive draws the relation of two agents **only** from a shared token in `turn_id`, set **before** the run.
+Timing can only suggest an association; it never certifies one. Without the token each agent is still judged normally.
+
+```
+turn_id = {agent}_{run_token}_{nnn}
+agent      your label · [a-z0-9-]
+run_token  10 lowercase hex · one per PAIR of agents, per run · new run = new token
+nnn        3 digits shared by both agents for the same exchange (agents counting on their own: s001 · declared, not aligned · no relation graph)
+```
+
+Rules: one `session_id` per agent for the whole token (a restart needs a new token) · three agents on one token are not certified ·
+a re-used `turn_id` for a different turn returns `409 TURN_CONFLICT` and the turn is **not recorded**. Full rules: [omega.dailui.com/integrations.php](https://omega.dailui.com/integrations.php) and your account's Integration page.
+
+```js
+const run = omega.session("operator-run-7");     // ONE session for the whole token
+const d = await run.judge({ input: userText, output: reply, turnId: "operator_a1b2c3d4e5_001" });
+```
+
+Do **not** call `omega.judge(...)` without `sessionId` for a Hive member: it mints a new session on every call.
+`OmegaConflict` is thrown on 409.
+
 ## Fail-open is a policy, not a default
 
 `judge()` rejects on every error — auth, bad request, `409 TURN_CONFLICT`, rate limit, server, transport. If you want
